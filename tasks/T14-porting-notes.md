@@ -1,0 +1,5 @@
+# T14: Porting notes + legacy demo
+**Goal:** the part that speaks directly to the job description.
+**Files:** `legacy/legacy_win.cpp` (Windows-only style code, NOT built), `legacy/legacy_portable.cpp` (same behavior, portable, built as a tiny test target `legacy_demo` and covered by one test), `docs/PORTING_NOTES.md`.
+**Contract:** `legacy_win.cpp` must visibly use: `<windows.h>`, `DWORD`/`HANDLE`, `CreateFileA`, `fopen_s`, `strcpy_s`, backslash paths, `_MAX_PATH`, `__declspec(dllexport)`, `wchar_t`, `Sleep`. The portable file replaces each with standard C++17. `PORTING_NOTES.md` has one row per issue: Windows pattern | why it breaks on Linux | portable fix | where in this repo. Cover at minimum: windows.h types, path separators, include-name case sensitivity, `wchar_t` size, `__declspec`, `_MAX_PATH`/`*_s` functions, CRLF vs LF, `.lib/.dll` vs `.a/.so`, `Sleep`, registry vs config dir. Add a short "How I verified" section (CI build on Linux, tolerant DXF parser for CRLF).
+**Done when:** `check.sh` passes and the notes read well to a human who has never seen the repo.
